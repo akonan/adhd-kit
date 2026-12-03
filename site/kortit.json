@@ -11,7 +11,7 @@
     {
       "id": "lentava-lahto",
       "otsikko": "Lentävä lähtö",
-      "kun": "Listalla on iso tehtävä, kuten \"Tee veroilmoitus\", eikä siinä lue, mistä aloittaa.",
+      "kun": "Listalla on iso möhkäle, kuten \"Tee veroilmoitus\", eikä siitä näe, mistä aloittaa.",
       "tekee": "Tekee yhdestä tehtävästä lyhyen aloituskortin: lopputulos, ensimmäinen viiden minuutin teko ja se, mitä tekoäly voi tehdä valmiiksi.",
       "kayta": "Liitä prompti ja kirjoita tehtävä sen perään."
     },

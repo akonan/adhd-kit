@@ -11,7 +11,7 @@ Viisi promptia, joilla tekoäly auttaa valitsemaan tehtävän, pääsemään alk
 | Prompti | Kun |
 | --- | --- |
 | [Energiatarkistus](prompts/fi/energia.md) | Lista on pitkä etkä tiedä, mihin tarttuisit. |
-| [Lentävä lähtö](prompts/fi/lentava-lahto.md) | Listalla on iso tehtävä, kuten "Tee veroilmoitus", eikä siinä lue, mistä aloittaa. |
+| [Lentävä lähtö](prompts/fi/lentava-lahto.md) | Listalla on iso möhkäle, kuten "Tee veroilmoitus", eikä siitä näe, mistä aloittaa. |
 | [Jumissa](prompts/fi/jumissa.md) | Tiedät mitä pitäisi tehdä, mutta et saa aloitettua. |
 | [Reset](prompts/fi/reset.md) | Päivä tai viikko meni ohi suunnitelmasta. |
 | [Selkeä vastaus](prompts/fi/selkea-vastaus.md) | Tekoälyn vastaukset ovat liian pitkiä. |
