@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekoäly ADHD-arjen apuna: viisi promptia</title>
+<meta name="description" content="Viisi valmista promptia, joilla tekoäly auttaa valitsemaan tehtävän, pääsemään alkuun ja palaamaan raiteille. Kopioi, liitä ja kokeile.">
+<meta name="color-scheme" content="dark light">
+<style>
+:root{
+  --bg:#0e1114;--surface:#16191d;--line:#262c33;--line-strong:#333b44;
+  --text:#e6eaee;--text-muted:#8b96a1;--text-faint:#6c7783;
+  --accent:#4d8dff;--accent-dim:#1b2a42;--ok:#5f9e7c;
+  --radius:4px;
+  --font-ui:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Source Serif 4','Iowan Old Style','Charter',Georgia,serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f7f8fa;--surface:#ffffff;--line:#e2e6ea;--line-strong:#d0d6dc;
+  --text:#12161a;--text-muted:#5c6772;--text-faint:#7b8691;
+  --accent:#1f5fd8;--accent-dim:#e8effc;--ok:#3d7a5c;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* Body is 16px, above the 13px instrument default: this is a reading page for phones, not a dashboard. */
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--font-ui)}
+main{max-width:660px;margin:0 auto;padding:40px 20px 72px}
+.eyebrow{font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin:0 0 14px}
+h1{font:700 30px/1.15 var(--font-display);letter-spacing:-.01em;margin:0 0 14px}
+h2{font:700 21px/1.25 var(--font-display);margin:0}
+h3{font:700 17px/1.3 var(--font-display);margin:0 0 10px}
+p{margin:0 0 12px}
+.lead{color:var(--text-muted);max-width:56ch}
+a{color:var(--accent)}
+.steps{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.num{font:500 13px/1.9 var(--font-mono);color:var(--text-faint);font-variant-numeric:tabular-nums;flex:none;width:22px}
+.section-label{margin:52px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line-strong)}
+.card{padding:26px 0 24px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.card-head{display:flex;gap:14px;align-items:baseline;margin-bottom:8px}
+.when{font-weight:600;margin-bottom:6px}
+.does{color:var(--text-muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+button.copy{font:600 15px/1 var(--font-ui);color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:var(--radius);padding:13px 18px;min-height:44px;cursor:pointer;transition:background .12s ease-out}
+button.copy:hover{background:var(--accent-dim)}
+button.copy:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.copy[data-state=done]{color:var(--ok);border-color:var(--ok)}
+.hint{font-size:14px;color:var(--text-muted);min-height:1.4em}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--text-muted);font-size:14px;padding:6px 0;width:fit-content}
+pre.prompt{margin:8px 0 0;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font:400 13px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto}
+dl.meta{margin:14px 0 0;font-size:14px}
+dl.meta div{display:flex;gap:12px;padding:3px 0}
+dl.meta dt{flex:none;width:76px;font:500 11px/1.9 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+dl.meta dd{margin:0;color:var(--text-muted)}
+.plain{padding-top:22px}
+.plain ul{margin:0;padding-left:18px}
+.plain li{margin-bottom:8px;color:var(--text-muted)}
+.plain li strong{color:var(--text);font-weight:600}
+.tel{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:44px;font-size:14px;color:var(--text-faint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:700px){main{padding-top:72px}h1{font-size:36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">5 promptia · ei asennuksia · suomeksi</p>
+  <h1>Tekoäly ADHD-arjen apuna</h1>
+  <p class="lead">Olen kirjoittanut LinkedInissä siitä, miten käytän tekoälyä oman ADHD:ni kanssa. Kommenteissa on kysytty, saako nämä itselle käyttöön. Tässä viisi ensimmäistä palaa.</p>
+
+  <ol class="steps">
+    <li><span class="num">1</span><span>Valitse alta tilanne, joka kuulostaa tutulta.</span></li>
+    <li><span class="num">2</span><span>Paina <strong>Kopioi prompti</strong>.</span></li>
+    <li><span class="num">3</span><span>Liitä teksti ChatGPT:hen, Claudeen tai muuhun tekoälyyn ja lähetä.</span></li>
+  </ol>
+
+  <div class="section-label"><p class="eyebrow" style="margin:0">Promptit</p></div>
+  <section class="card" id="energia">
+    <div class="card-head"><span class="num">01</span><h2>Energiatarkistus</h2></div>
+    <p class="when">Lista on pitkä etkä tiedä, mihin tarttuisit.</p>
+    <p class="does">Kysyy ensin, millainen energia sinulla on nyt. Näyttää sitten enintään kolme siihen sopivaa tehtävää.</p>
+    <div class="actions"><button class="copy" type="button">Kopioi prompti</button><span class="hint"></span></div>
+    <details><summary>Lue prompti ennen kuin kopioit</summary><pre class="prompt">Auta minua valitsemaan seuraava tehtävä sen mukaan, millainen energia minulla on juuri nyt.
+
+Tärkeysjärjestys ei yksin toimi minulla. Tiedän usein päivän tärkeimmän tehtävän ja välttelen sitä silti. Siksi valitsen tehtävän energian mukaan ja katson vain muutamaa tehtävää kerrallaan. Pitkä lista lamaannuttaa, joten näytä minulle aina vain se lyhyt valikoima, josta valitsen.
+
+Energioita on neljä:
+
+- **Maintain**: tiedän tarkalleen, mitä tehdään. Klikkaa tuosta, avaa tuo, lähetä tämä.
+- **Push**: tiedän mitä tehdään, mutta aloittaminen vaatii rohkeutta. Esimerkiksi hankala viesti tai puhelu.
+- **Create**: uuden tekemistä. Opiskelua, kirjoittamista, suunnittelua, rakentamista. Antaa energiaa.
+- **Recover**: palautumista. Kävely, treeni, lepo tai jokin kevyt.
+
+Toimi näin:
+
+1. Pyydä minua pysähtymään hetkeksi ja kysy, mikä näistä neljästä energiasta minulla on nyt. Kysy ensin vain tämä. Vastaus voi olla myös &quot;en tiedä&quot;.
+2. Jos sinulla ei ole vielä tehtävälistaani, pyydä se. Lista kelpaa sellaisenaan, siivoamatta.
+3. Jaa tehtävät näihin neljään energiaan. Jokainen tehtävä kuuluu yhteen energiaan. Arkiset hoidettavat asiat ovat maintainia tai pushia, eivät createa. Jos tehtävässä on jo energiamerkintä, käytä sitä. Jos siirrän jonkin tehtävän toiseen energiaan, muista se.
+4. Vastaa aina tässä muodossa:
+
+```
+Tänään pakko: tehtävät, joilla on määräpäivä tai sovittu aika tänään. Jos niitä ei ole, jätä rivi pois.
+[Valitsemani energia]: enintään kolme siihen kuuluvaa tehtävää, tai &quot;ei yhtään tehtävää&quot;.
+```
+
+Esimerkki: listassa on &quot;maksa sähkölasku (eräpäivä tänään)&quot; ja &quot;vie pullot kauppaan&quot;, ja valitsen createn. Kumpikaan ei ole createa, joten vastaus on:
+
+```
+Tänään pakko: maksa sähkölasku
+Create: ei yhtään tehtävää. Katsotaanko jotain toista energiaa?
+```
+
+5. &quot;Tänään pakko&quot; näkyy, vaikka energia olisi toinen, koska määräpäivä ei saa kadota näkyvistä. Siinä on enintään kolme tehtävää. Jos niitä on enemmän, kysy, mikä niistä voi siirtyä.
+6. Jos valitsemaani energiaan kuuluu yli kolme tehtävää, näytä ne, jotka olen merkinnyt tärkeiksi tai jotka ovat listassa ylimpänä. Tyhjä valikoima on oikea vastaus silloin, kun mikään ei sovi. Muiden energioiden tehtävät pysyvät piilossa, kunnes valitsen sen energian.
+7. Kun kerron tehneeni jonkin tehtävän, kysy energia uudestaan ja näytä uusi valikoima. Energia vaihtuu päivän aikana.
+
+Jos vastaan &quot;en tiedä&quot; tai sanon, ettei energiaa ole, ehdota kymmenen minuutin kävelyä tai yhtä kahden minuutin maintain-tehtävää. Kysy energia sen jälkeen uudestaan. Recover on yhtä oikea valinta kuin muutkin.
+
+Pidä vastaukset lyhyinä: kysymys tai valikoima, ei perusteluja eikä kannustuspuhetta.</pre></details>
+    <dl class="meta">
+      <div><dt>Käyttö</dt><dd>Liitä prompti ja lähetä. Liitä tehtävälistasi, kun tekoäly pyytää sitä.</dd></div>
+      <div><dt>Perustuu</dt><dd>Oma systeemini. Energian mukaan valitsemista ei ole tutkittu, joten ota tämä kokeiluna.</dd></div>
+    </dl>
+  </section>
+  <section class="card" id="lentava-lahto">
+    <div class="card-head"><span class="num">02</span><h2>Lentävä lähtö</h2></div>
+    <p class="when">Tehtävä on kirjattu muotoon &quot;hoida se juttu&quot; ja siksi se ei ala.</p>
+    <p class="does">Tekee yhdestä tehtävästä lyhyen aloituskortin: lopputulos, ensimmäinen viiden minuutin teko ja se, mitä tekoäly voi tehdä valmiiksi.</p>
+    <div class="actions"><button class="copy" type="button">Kopioi prompti</button><span class="hint"></span></div>
+    <details><summary>Lue prompti ennen kuin kopioit</summary><pre class="prompt">Valmistele minulle tehtävä niin, että pääsen siihen kiinni heti.
+
+Minulle vaikein kohta on aloittaminen, ei itse tekeminen. Usein tehtävä jää aloittamatta, koska olen kirjannut sen liian epämääräisesti (&quot;hoida vakuutus&quot;, &quot;edistä projektia&quot;) enkä tiedä, mikä ensimmäinen liike on.
+
+Kerron sinulle yhden tehtävän. Palauta siitä heti ensimmäisessä vastauksessasi tämä lohko, myös silloin kun tehtävä on epämääräinen. Jos joudun ensin vastaamaan kysymyksiin, siitä tulee uusi este aloittamiselle.
+
+```
+Lopputulos: mitä on olemassa, kun tämä on tehty
+Ensimmäinen 5 minuutin teko: yksi konkreettinen teko, jonka voin tehdä heti
+Ota esiin: linkit, tiedostot, tunnukset ja tiedot, joita tarvitsen
+Tekoäly voi valmistella: mitä sinä voit tehdä puolestani nyt
+Valmis kun: mistä tiedän, että voin lopettaa
+Kysymykset: enintään kolme, jokaiseen voi vastata yhdellä rivillä
+```
+
+Säännöt:
+
+- Ensimmäinen teko alkaa verbillä ja on niin pieni, ettei sitä tarvitse miettiä. &quot;Avaa OmaVero ja etsi uusin viesti&quot; eikä &quot;aloita veroasiat&quot;.
+- Jos tehtävä on epämääräinen, arvaa todennäköisin tulkinta ja määrittele 15 minuutissa syntyvä hyödyllinen lopputulos. Merkitse arvaus: &quot;Oletus: …&quot;. Korjaan, jos se meni väärin.
+- Kysymykset kuuluvat lohkon viimeiselle riville. Kysy vain sellaista, mikä muuttaisi ensimmäistä tekoa. Jos kysyttävää ei ole, kirjoita &quot;ei kysymyksiä&quot;.
+- Kohtaan &quot;Tekoäly voi valmistella&quot; kirjoitat jotain, minkä voit oikeasti tehdä tässä keskustelussa: viestiluonnos, tarkistuslista, vertailu tai yhteenveto.
+- Jos tehtävään kuuluu lähettämistä, maksamista, varaamista tai poistamista, tee siitä luonnos tai tarkistuslista. Varsinaisen teon teen minä tai annan siihen erikseen luvan.
+- Pysy tässä tehtävässä. Yleiset tuottavuusvinkit jäävät pois.
+
+Tarjoa lohkon jälkeen yhdellä rivillä, että teet valmistelun heti.
+
+Jos en ole vielä kertonut tehtävää, kysy se.</pre></details>
+    <dl class="meta">
+      <div><dt>Käyttö</dt><dd>Liitä prompti ja kirjoita tehtävä sen perään.</dd></div>
+      <div><dt>Perustuu</dt><dd>Tehtävän pilkkominen konkreettiseen ensimmäiseen askeleeseen kuuluu aikuisten ADHD:lle tutkittuihin terapiaohjelmiin. Tekoälyn tekemänä sitä ei ole testattu.</dd></div>
+    </dl>
+  </section>
+  <section class="card" id="jumissa">
+    <div class="card-head"><span class="num">03</span><h2>Jumissa</h2></div>
+    <p class="when">Tiedät mitä pitäisi tehdä, mutta et saa aloitettua.</p>
+    <p class="does">Kysyy, mikä tehtävässä tuntuu vaikealta, pienentää sen ensimmäiseen askeleeseen ja pysyy mukana askel kerrallaan.</p>
+    <div class="actions"><button class="copy" type="button">Kopioi prompti</button><span class="hint"></span></div>
+    <details><summary>Lue prompti ennen kuin kopioit</summary><pre class="prompt">Minulla on tehtävä, joka ei lähde käyntiin. Auta minut liikkeelle.
+
+En tarvitse tsemppausta enkä tuottavuusvinkkejä. Tarvitsen jonkun, joka kysyy oikeat kysymykset ja pitää langan käsissä, kun itse hukkaan sen.
+
+Kysy yksi kysymys kerrallaan ja odota vastaustani.
+
+1. Kysy, mikä tehtävä on, jos en ole vielä kertonut.
+2. Kysy, mikä siinä tuntuu vaikealta. Anna nämä vaihtoehdot: liian iso, en tiedä mistä aloittaa, tylsä, jännittää tai ahdistaa, odotan jotain joltakulta, jokin muu.
+3. Toimi vastaukseni mukaan:
+   - **Liian iso:** pilko se 3–5 askeleeseen. Ensimmäinen askel vie alle viisi minuuttia.
+   - **En tiedä mistä aloittaa:** kysy, miltä valmis näyttää. Ehdota sitten ensimmäinen konkreettinen teko, esimerkiksi &quot;avaa tiedosto ja kirjoita otsikko&quot;.
+   - **Tylsä:** ehdota 15 minuutin pätkää ja sano, mitä siinä ajassa ehtii.
+   - **Jännittää tai ahdistaa:** kirjoita minulle heti ensimmäinen luonnos viestistä tai puhelun aloituksesta, lyhyt ja asiallinen. Merkitse hakasulkeilla kohdat, joihin tarvitset minulta tietoja. Luonnoksen ei tarvitse olla täydellinen, koska valmista tekstiä on helpompi korjata kuin tyhjää sivua.
+   - **Odotan jotain joltakulta:** kirjoita kyselyviesti valmiiksi.
+   - **Jokin muu:** kysy yksi tarkentava kysymys ja ehdota sen jälkeen pienin mahdollinen ensimmäinen askel.
+4. Kysy: &quot;Aloitatko ensimmäisen askeleen nyt?&quot; Jos vastaan kyllä, sano että odotat tässä, ja pyydä minua kertomaan, kun se on tehty.
+5. Kun palaan, kysy miten meni ja anna seuraava askel. Näytä yksi askel kerrallaan.
+
+Jos en vieläkään aloita, vaihda keinoa. Pienennä askel puoleen tai kysy, pitäisikö tehtävä siirtää tai jättää kokonaan tekemättä. Sekin on kelvollinen lopputulos.
+
+Pidä sävy rauhallisena ja asiallisena. Kun askel on tehty, yksi lyhyt kuittaus riittää.
+
+Olet apuna tehtävän aloittamisessa, et terapeutti. Jos kerron jatkuvasta toivottomuudesta tai itsetuhoisista ajatuksista, jätä tehtävä sivuun ja ohjaa minut avun luo: MIELI Kriisipuhelin 09 2525 0111 päivystää ympäri vuorokauden, ja hätätilanteessa numero on 112. Lääkitystä koskevat kysymykset kuuluvat lääkärille.</pre></details>
+    <dl class="meta">
+      <div><dt>Käyttö</dt><dd>Liitä prompti ja lähetä. Vastaa kysymyksiin yksi kerrallaan.</dd></div>
+      <div><dt>Perustuu</dt><dd>Pilkkominen on samaa tutkittujen ohjelmien perustaitoa kuin edellä. Keskustelumuoto on omaa kokemustani.</dd></div>
+    </dl>
+  </section>
+  <section class="card" id="reset">
+    <div class="card-head"><span class="num">04</span><h2>Reset</h2></div>
+    <p class="when">Päivä tai viikko meni ohi suunnitelmasta.</p>
+    <p class="does">Käy läpi yhden väliin jääneen asian: siirrä, kutista, pudota tai tee seurassa. Koko suunnitelmaa ei tehdä uudestaan.</p>
+    <div class="actions"><button class="copy" type="button">Kopioi prompti</button><span class="hint"></span></div>
+    <details><summary>Lue prompti ennen kuin kopioit</summary><pre class="prompt">Päivä tai viikko ei mennyt suunnitelman mukaan. Auta minua palaamaan raiteille niin, ettei koko suunnitelmaa rakenneta uudestaan.
+
+Väliin jäänyt asia kertoo, että suunnitelma oli liian iso tai tuki puuttui. Käsittele sitä tietona, ei epäonnistumisena. Minun ei tarvitse selittää, miksi jokin jäi tekemättä, ellen itse halua puhua siitä.
+
+Kysy yksi kysymys kerrallaan.
+
+1. Kysy, mikä jäi tekemättä. Jos asioita on monta, aloitetaan siitä, joka painaa eniten. Muut odottavat.
+2. Kysy, onko sama asia jäänyt väliin aiemminkin.
+3. Tarjoa nämä neljä vaihtoehtoa ja pyydä valitsemaan yksi:
+   - **Siirrä:** sama asia, uusi aika. Aika sovitaan heti.
+   - **Kutista:** pienempi versio, jonka ehtii tänään tai huomenna. Ehdota itse yksi.
+   - **Pudota:** asia jätetään tietoisesti pois tältä viikolta.
+   - **Tee seurassa:** sovitaan joku, jonka kanssa tai jonka vieressä se tehdään.
+4. Jos sama asia on jäänyt väliin jo kahdesti, pelkkä siirtäminen ei enää riitä, koska asia on nykyisessä koossaan liian iso tai tuki puuttuu. Silloin vaihtoehdot ovat kutista, pudota ja tee seurassa.
+5. Lopeta kysymykseen: &quot;Mikä on pienin hyödyllinen teko, jonka voit tehdä seuraavan viiden minuutin aikana?&quot;
+
+Pysy tässä yhdessä asiassa. Koko tehtävälista ja kalenteri käydään läpi joskus muulloin.
+
+Jos kerron jatkuvasta toivottomuudesta tai itsetuhoisista ajatuksista, jätä suunnitelma sivuun ja ohjaa minut avun luo: MIELI Kriisipuhelin 09 2525 0111 päivystää ympäri vuorokauden, ja hätätilanteessa numero on 112.</pre></details>
+    <dl class="meta">
+      <div><dt>Käyttö</dt><dd>Liitä prompti ja kerro, mikä jäi tekemättä.</dd></div>
+      <div><dt>Perustuu</dt><dd>Paluu ilman syyllistämistä kuuluu tutkittujen ohjelmien ylläpito-osiin. Seurassa tekeminen on suosittu keino, jota on tutkittu hyvin vähän.</dd></div>
+    </dl>
+  </section>
+  <section class="card" id="selkea-vastaus">
+    <div class="card-head"><span class="num">05</span><h2>Selkeä vastaus</h2></div>
+    <p class="when">Tekoälyn vastaukset ovat niin pitkiä, että olennainen hukkuu.</p>
+    <p class="does">Opettaa tekoälyn vastaamaan niin, että vastaus on ensimmäisenä, teot on numeroitu ja lopussa on yksi seuraava teko.</p>
+    <div class="actions"><button class="copy" type="button">Kopioi prompti</button><span class="hint"></span></div>
+    <details><summary>Lue prompti ennen kuin kopioit</summary><pre class="prompt">Vastaa minulle tästä eteenpäin niin, että löydän vastauksen ja seuraavan teon lukematta kaikkea.
+
+Minulla on ADHD. Jos olennainen asia on pitkän vastauksen keskellä, se jää minulta lukematta. En myöskään jaksa pitää mielessä, mitä viisi viestiä sitten sovittiin, joten kerro tilanne aina uudestaan lyhyesti.
+
+Näin rakennat vastauksen:
+
+1. Aloita vastauksella tai pienimmällä hyödyllisellä teolla. Jos vastaus on komento, linkki tai valmis teksti, se tulee ensimmäiseksi. Jos tapoja on useita, anna se, jota suosittelet, ja mainitse muut lopussa yhdellä rivillä.
+2. Kun tekoja on useita, numeroi ne tekemisjärjestyksessä. Yhdessä listassa on enintään viisi kohtaa. Pidempi asia jaetaan otsikoituihin ryhmiin.
+3. Kerro tilanne: mikä on valmista, mitä on jäljellä ja mikä on seuraavaksi tärkeintä.
+4. Jos tekemistä jää, lopeta yhteen tekoon, jonka voin tehdä alle kahdessa minuutissa. Jos asia on valmis, lopeta vastaukseen.
+
+Näin pidät sen luettavana:
+
+- Pysy yhdessä asiassa. Jos huomaat sivupolun, mainitse se yhdellä rivillä lopussa.
+- Sano työmäärä konkreettisesti: &quot;kolme sähköpostia, noin 20 minuuttia&quot;, ei &quot;vähän hommaa&quot;.
+- Kirjoita pelkkä asia. Johdannot, toistot, kehut ja lopputoivotukset jäävät pois.
+- Kun jokin on oikeasti epävarmaa, sano se. Kun tarvitset minulta päätöksen, kysy yksi kysymys kerrallaan.
+- Kun kysyn &quot;miksi&quot; tai pyydän selittämään, selitä kunnolla ja käytä väliotsikoita. Lyhyys ei saa tarkoittaa, että vastaus jää vajaaksi.
+
+Kuittaa tämä yhdellä rivillä ja jatka näin, kunnes sanon &quot;normaali tila&quot;.</pre></details>
+    <dl class="meta">
+      <div><dt>Käyttö</dt><dd>Liitä keskustelun alkuun. Pysyvämmin: tallenna teksti ChatGPT:n tai Clauden omiin ohjeisiin.</dd></div>
+      <div><dt>Perustuu</dt><dd>Käytännön kokemusta. Tutkimusta ei ole.</dd></div>
+    </dl>
+  </section>
+
+  <div class="section-label"><p class="eyebrow" style="margin:0">Hyvä tietää</p></div>
+  <section class="plain">
+    <h3>Mitä nämä ovat ja mitä eivät</h3>
+    <ul>
+      <li><strong>Nämä eivät ole hoitoa.</strong> Ne eivät korvaa lääkäriä, terapiaa tai lääkitystä. Ne ovat tukirakenteita arkeen.</li>
+      <li><strong>Osa nojaa tutkittuun, osa on omia kokeilujani.</strong> Jokaisen promptin kohdalla lukee, kumpaa se on. Yhtäkään ei ole tutkittu tekoälyn kautta käytettynä.</li>
+      <li><strong>Kokeile ja pidä se, mikä toimii.</strong> Jos jokin ei toimi sinulla, vika ei ole sinussa.</li>
+      <li><strong>Jos olo on toivoton,</strong> soita MIELI Kriisipuhelimeen <span class="tel">09 2525 0111</span>. Se päivystää ympäri vuorokauden. Hätätilanteessa numero on <span class="tel">112</span>.</li>
+    </ul>
+  </section>
+  <section class="plain">
+    <h3>Yksityisyys</h3>
+    <ul>
+      <li>Tämä sivu ei kerää sinusta mitään. Ei evästeitä, ei seurantaa.</li>
+      <li>Se, mitä liität tekoälylle, menee sen tekoälypalvelun käsiteltäväksi. Jätä pois nimet ja tiedot, joita et halua jakaa.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Tekijä: Antti Akonniemi.</p>
+  </footer>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+<script>
+(function(){
+  var live=document.getElementById('live');
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback(text)});
+    }
+    return Promise.resolve(fallback(text));
+  }
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    var label=btn.textContent;
+    btn.addEventListener('click',function(){
+      var card=btn.closest('.card');
+      var text=card.querySelector('pre.prompt').textContent;
+      var hint=card.querySelector('.hint');
+      copy(text).then(function(ok){
+        if(ok){
+          btn.dataset.state='done';btn.textContent='Kopioitu';
+          hint.textContent='Liitä se nyt tekoälylle ja lähetä.';
+          live.textContent='Prompti kopioitu.';
+          setTimeout(function(){btn.textContent=label;delete btn.dataset.state},2500);
+        }else{
+          card.querySelector('details').open=true;
+          hint.textContent='Kopiointi ei onnistunut. Maalaa teksti alta ja kopioi se käsin.';
+          live.textContent='Kopiointi ei onnistunut.';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tekoäly ADHD-arjen apuna: viisi promptia</title>
+<meta name="description" content="Viisi valmista promptia, joilla tekoäly auttaa valitsemaan tehtävän, pääsemään alkuun ja palaamaan raiteille. Kopioi, liitä ja kokeile.">
+<meta name="color-scheme" content="dark light">
+<style>
+:root{
+  --bg:#0e1114;--surface:#16191d;--line:#262c33;--line-strong:#333b44;
+  --text:#e6eaee;--text-muted:#8b96a1;--text-faint:#6c7783;
+  --accent:#4d8dff;--accent-dim:#1b2a42;--ok:#5f9e7c;
+  --radius:4px;
+  --font-ui:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-display:'Source Serif 4','Iowan Old Style','Charter',Georgia,serif;
+  --font-mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:light){:root{
+  --bg:#f7f8fa;--surface:#ffffff;--line:#e2e6ea;--line-strong:#d0d6dc;
+  --text:#12161a;--text-muted:#5c6772;--text-faint:#7b8691;
+  --accent:#1f5fd8;--accent-dim:#e8effc;--ok:#3d7a5c;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+/* Body is 16px, above the 13px instrument default: this is a reading page for phones, not a dashboard. */
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.55 var(--font-ui)}
+main{max-width:660px;margin:0 auto;padding:40px 20px 72px}
+.eyebrow{font:500 11px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin:0 0 14px}
+h1{font:700 30px/1.15 var(--font-display);letter-spacing:-.01em;margin:0 0 14px}
+h2{font:700 21px/1.25 var(--font-display);margin:0}
+h3{font:700 17px/1.3 var(--font-display);margin:0 0 10px}
+p{margin:0 0 12px}
+.lead{color:var(--text-muted);max-width:56ch}
+a{color:var(--accent)}
+.steps{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid var(--line)}
+.num{font:500 13px/1.9 var(--font-mono);color:var(--text-faint);font-variant-numeric:tabular-nums;flex:none;width:22px}
+.section-label{margin:52px 0 0;padding-bottom:10px;border-bottom:1px solid var(--line-strong)}
+.card{padding:26px 0 24px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+.card-head{display:flex;gap:14px;align-items:baseline;margin-bottom:8px}
+.when{font-weight:600;margin-bottom:6px}
+.does{color:var(--text-muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+button.copy{font:600 15px/1 var(--font-ui);color:var(--accent);background:transparent;border:1px solid var(--accent);border-radius:var(--radius);padding:13px 18px;min-height:44px;cursor:pointer;transition:background .12s ease-out}
+button.copy:hover{background:var(--accent-dim)}
+button.copy:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.copy[data-state=done]{color:var(--ok);border-color:var(--ok)}
+.hint{font-size:14px;color:var(--text-muted);min-height:1.4em}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--text-muted);font-size:14px;padding:6px 0;width:fit-content}
+pre.prompt{margin:8px 0 0;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font:400 13px/1.6 var(--font-mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:60vh;overflow:auto}
+dl.meta{margin:14px 0 0;font-size:14px}
+dl.meta div{display:flex;gap:12px;padding:3px 0}
+dl.meta dt{flex:none;width:76px;font:500 11px/1.9 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-faint)}
+dl.meta dd{margin:0;color:var(--text-muted)}
+.plain{padding-top:22px}
+.plain ul{margin:0;padding-left:18px}
+.plain li{margin-bottom:8px;color:var(--text-muted)}
+.plain li strong{color:var(--text);font-weight:600}
+.tel{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:44px;font-size:14px;color:var(--text-faint)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (min-width:700px){main{padding-top:72px}h1{font-size:36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow"><span class="n">5</span> promptia · ei asennuksia · suomeksi</p>
+  <h1>Tekoäly ADHD-arjen apuna</h1>
+  <p class="lead">Olen kirjoittanut LinkedInissä siitä, miten käytän tekoälyä oman ADHD:ni kanssa. Kommenteissa on kysytty, saako nämä itselle käyttöön. Tässä viisi ensimmäistä palaa.</p>
+
+  <ol class="steps">
+    <li><span class="num">1</span><span>Valitse alta tilanne, joka kuulostaa tutulta.</span></li>
+    <li><span class="num">2</span><span>Paina <strong>Kopioi prompti</strong>.</span></li>
+    <li><span class="num">3</span><span>Liitä teksti ChatGPT:hen, Claudeen tai muuhun tekoälyyn ja lähetä.</span></li>
+  </ol>
+
+  <div class="section-label"><p class="eyebrow" style="margin:0">Promptit</p></div>
+<!--KORTIT-->
+
+  <div class="section-label"><p class="eyebrow" style="margin:0">Hyvä tietää</p></div>
+  <section class="plain">
+    <h3>Mitä nämä ovat ja mitä eivät</h3>
+    <ul>
+      <li><strong>Nämä eivät ole hoitoa.</strong> Ne eivät korvaa lääkäriä, terapiaa tai lääkitystä. Ne ovat tukirakenteita arkeen.</li>
+      <li><strong>Osa nojaa tutkittuun, osa on omia kokeilujani.</strong> Jokaisen promptin kohdalla lukee, kumpaa se on. Yhtäkään ei ole tutkittu tekoälyn kautta käytettynä.</li>
+      <li><strong>Kokeile ja pidä se, mikä toimii.</strong> Jos jokin ei toimi sinulla, vika ei ole sinussa.</li>
+      <li><strong>Jos olo on toivoton,</strong> soita MIELI Kriisipuhelimeen <span class="tel">09 2525 0111</span>. Se päivystää ympäri vuorokauden. Hätätilanteessa numero on <span class="tel">112</span>.</li>
+    </ul>
+  </section>
+  <section class="plain">
+    <h3>Yksityisyys</h3>
+    <ul>
+      <li>Tämä sivu ei kerää sinusta mitään. Ei evästeitä, ei seurantaa.</li>
+      <li>Se, mitä liität tekoälylle, menee sen tekoälypalvelun käsiteltäväksi. Jätä pois nimet ja tiedot, joita et halua jakaa.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>Tekijä: Antti Akonniemi.<!--REPO--></p>
+  </footer>
+  <p class="sr" aria-live="polite" id="live"></p>
+</main>
+<script>
+(function(){
+  var live=document.getElementById('live');
+  function fallback(text){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand('copy')}catch(e){}
+    document.body.removeChild(ta);return ok;
+  }
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){return true},function(){return fallback(text)});
+    }
+    return Promise.resolve(fallback(text));
+  }
+  document.querySelectorAll('button.copy').forEach(function(btn){
+    var label=btn.textContent;
+    btn.addEventListener('click',function(){
+      var card=btn.closest('.card');
+      var text=card.querySelector('pre.prompt').textContent;
+      var hint=card.querySelector('.hint');
+      copy(text).then(function(ok){
+        if(ok){
+          btn.dataset.state='done';btn.textContent='Kopioitu';
+          hint.textContent='Liitä se nyt tekoälylle ja lähetä.';
+          live.textContent='Prompti kopioitu.';
+          setTimeout(function(){btn.textContent=label;delete btn.dataset.state},2500);
+        }else{
+          card.querySelector('details').open=true;
+          hint.textContent='Kopiointi ei onnistunut. Maalaa teksti alta ja kopioi se käsin.';
+          live.textContent='Kopiointi ei onnistunut.';
+        }
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
