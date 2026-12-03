@@ -1,6 +1,6 @@
 # Tekoäly ADHD-arjen apuna
 
-Luonnos. Promptit toimivat, mutta lähteiden tarkistus on kesken ja tekstit voivat vielä muuttua.
+Luonnos. Promptit toimivat, mutta tekstit voivat vielä muuttua.
 
 Sivu: https://akonan.github.io/adhd-kit/
 
@@ -18,14 +18,14 @@ Viisi promptia, joilla tekoäly auttaa valitsemaan tehtävän, pääsemään alk
 
 ## Mitä nämä ovat ja mitä eivät
 
-Nämä eivät ole hoitoa eivätkä korvaa lääkäriä, terapiaa tai lääkitystä. Osa nojaa taitoihin, joita opetetaan aikuisten ADHD:lle tutkituissa terapiaohjelmissa. Osa on omia kokeiluja. Yhtäkään ei ole tutkittu tekoälyn kautta käytettynä.
+Nämä eivät ole hoitoa eivätkä korvaa lääkäriä, terapiaa tai lääkitystä. Ne ovat keinoja, jotka toimivat minulla. Näitä prompteja ei ole tutkittu, joten ota ne kokeiluina.
 
 Jos olo on toivoton, soita MIELI Kriisipuhelimeen 09 2525 0111. Se päivystää ympäri vuorokauden. Hätätilanteessa numero on 112.
 
 ## Rakenne
 
 - `prompts/fi/` – promptit. Nämä ovat ainoa paikka, jossa promptin teksti on.
-- `site/kortit.json` – sivun kortit: otsikko, käyttötilanne ja se, mihin prompti perustuu.
+- `site/kortit.json` – sivun kortit: otsikko, käyttötilanne ja käyttöohje.
 - `site/template.html` – sivun pohja.
 - `docs/index.html` – valmis sivu GitHub Pagesia varten. Tehdään komennolla, ei käsin.
 
@@ -35,3 +35,10 @@ Kun muutat promptia tai korttia, rakenna sivu uudestaan:
 node scripts/build-page.mjs
 node scripts/build-page.mjs --check   # kertoo, jos sivu on vanhentunut
 ```
+
+## Lisenssi
+
+Saat käyttää, muokata ja jakaa näitä vapaasti, myös kaupallisesti.
+
+- Promptit ja tekstit: [CC BY 4.0](LICENSE-CC-BY-4.0). Jos jaat niitä eteenpäin, mainitse tekijä: Antti Akonniemi.
+- Koodi (`scripts/` ja sivun pohja): [MIT](LICENSE-MIT).

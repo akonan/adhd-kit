@@ -6,40 +6,35 @@
       "otsikko": "Energiatarkistus",
       "kun": "Lista on pitkä etkä tiedä, mihin tarttuisit.",
       "tekee": "Kysyy ensin, millainen energia sinulla on nyt. Näyttää sitten enintään kolme siihen sopivaa tehtävää.",
-      "kayta": "Liitä prompti ja lähetä. Liitä tehtävälistasi, kun tekoäly pyytää sitä.",
-      "perustuu": "Oma systeemini. Energian mukaan valitsemista ei ole tutkittu, joten ota tämä kokeiluna."
+      "kayta": "Liitä prompti ja lähetä. Liitä tehtävälistasi, kun tekoäly pyytää sitä."
     },
     {
       "id": "lentava-lahto",
       "otsikko": "Lentävä lähtö",
       "kun": "Tehtävä on kirjattu muotoon \"hoida se juttu\" ja siksi se ei ala.",
       "tekee": "Tekee yhdestä tehtävästä lyhyen aloituskortin: lopputulos, ensimmäinen viiden minuutin teko ja se, mitä tekoäly voi tehdä valmiiksi.",
-      "kayta": "Liitä prompti ja kirjoita tehtävä sen perään.",
-      "perustuu": "Tehtävän pilkkominen konkreettiseen ensimmäiseen askeleeseen kuuluu aikuisten ADHD:lle tutkittuihin terapiaohjelmiin. Tekoälyn tekemänä sitä ei ole testattu."
+      "kayta": "Liitä prompti ja kirjoita tehtävä sen perään."
     },
     {
       "id": "jumissa",
       "otsikko": "Jumissa",
       "kun": "Tiedät mitä pitäisi tehdä, mutta et saa aloitettua.",
       "tekee": "Kysyy, mikä tehtävässä tuntuu vaikealta, pienentää sen ensimmäiseen askeleeseen ja pysyy mukana askel kerrallaan.",
-      "kayta": "Liitä prompti ja lähetä. Vastaa kysymyksiin yksi kerrallaan.",
-      "perustuu": "Pilkkominen on samaa tutkittujen ohjelmien perustaitoa kuin edellä. Keskustelumuoto on omaa kokemustani."
+      "kayta": "Liitä prompti ja lähetä. Vastaa kysymyksiin yksi kerrallaan."
     },
     {
       "id": "reset",
       "otsikko": "Reset",
       "kun": "Päivä tai viikko meni ohi suunnitelmasta.",
       "tekee": "Käy läpi yhden väliin jääneen asian: siirrä, kutista, pudota tai tee seurassa. Koko suunnitelmaa ei tehdä uudestaan.",
-      "kayta": "Liitä prompti ja kerro, mikä jäi tekemättä.",
-      "perustuu": "Paluu ilman syyllistämistä kuuluu tutkittujen ohjelmien ylläpito-osiin. Seurassa tekeminen on suosittu keino, jota on tutkittu hyvin vähän."
+      "kayta": "Liitä prompti ja kerro, mikä jäi tekemättä."
     },
     {
       "id": "selkea-vastaus",
       "otsikko": "Selkeä vastaus",
       "kun": "Tekoälyn vastaukset ovat niin pitkiä, että olennainen hukkuu.",
       "tekee": "Opettaa tekoälyn vastaamaan niin, että vastaus on ensimmäisenä, teot on numeroitu ja lopussa on yksi seuraava teko.",
-      "kayta": "Liitä keskustelun alkuun. Pysyvämmin: tallenna teksti ChatGPT:n tai Clauden omiin ohjeisiin.",
-      "perustuu": "Käytännön kokemusta. Tutkimusta ei ole."
+      "kayta": "Liitä keskustelun alkuun. Pysyvämmin: tallenna teksti ChatGPT:n tai Clauden omiin ohjeisiin."
     }
   ]
 }

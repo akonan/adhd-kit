@@ -11,7 +11,7 @@ const read = (p) => readFileSync(join(root, p), 'utf8');
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const { repoUrl, kortit } = JSON.parse(read('site/kortit.json'));
-const required = ['id', 'otsikko', 'kun', 'tekee', 'kayta', 'perustuu'];
+const required = ['id', 'otsikko', 'kun', 'tekee', 'kayta'];
 
 const cards = kortit.map((k, i) => {
   for (const key of required) if (!k[key]) throw new Error(`kortit.json: "${k.id ?? i}" is missing "${key}"`);
@@ -28,7 +28,6 @@ const cards = kortit.map((k, i) => {
     <details><summary>Lue prompti ennen kuin kopioit</summary><pre class="prompt">${esc(prompt)}</pre></details>
     <dl class="meta">
       <div><dt>Käyttö</dt><dd>${esc(k.kayta)}</dd></div>
-      <div><dt>Perustuu</dt><dd>${esc(k.perustuu)}</dd></div>
     </dl>
   </section>`;
 }).join('\n');
