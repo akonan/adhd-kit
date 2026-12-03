@@ -1,6 +1,8 @@
-# Tekoäly ADHD-arjen apuna (työnimi)
+# Tekoäly ADHD-arjen apuna
 
-Luonnos. Ei julkaistu.
+Luonnos. Promptit toimivat, mutta lähteiden tarkistus on kesken ja tekstit voivat vielä muuttua.
+
+Sivu: https://akonan.github.io/adhd-kit/
 
 Viisi promptia, joilla tekoäly auttaa valitsemaan tehtävän, pääsemään alkuun ja palaamaan raiteille. Ne on tehty niin, että ne toimivat puhelimella ChatGPT:ssä tai Claudessa ilman asennuksia: kopioi, liitä, lähetä.
 
